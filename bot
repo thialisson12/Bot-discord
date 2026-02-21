@@ -1,0 +1,27 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent
+  ]
+});
+
+const TOKEN = 'SEU_TOKEN_AQUI';
+
+client.on('ready', () => {
+  console.log(`Bot online como ${client.user.tag}`);
+});
+
+client.on('messageCreate', (message) => {
+  // Ignorar mensagens do próprio bot
+  if (message.author.bot) return;
+
+  // Verifica se é no canal "warzone"
+  if (message.channel.name.toLowerCase() === "warzone") {
+    message.reply("Olá, o que posso te ajudar?");
+  }
+});
+
+client.login(TOKEN);
